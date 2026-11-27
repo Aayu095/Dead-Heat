@@ -1,0 +1,52 @@
+[package]
+name = "dead-heat"
+version = "0.1.0"
+description = "Created with Anchor"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "dead_heat"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+
+[dependencies]
+anchor-lang = { version = "=1.0.2", features = ["init-if-needed"] }
+ephemeral-rollups-sdk = { version = "0.16.2", features = ["anchor", "vrf"] }
+# Session keys (official session-keys example uses this exact crate/version):
+# lets a player authorize a temporary session signer once, then have bets
+# applied in the ER signed by the session key instead of the wallet.
+session-keys = { version = "3.1.1", features = ["no-entrypoint"] }
+# Direct dep only for `args::ScheduleTaskArgs`: ephemeral-rollups-sdk's
+# crank module uses the type in `ScheduleCrankCpi` but does not re-export
+# it. Pinned to the version the SDK itself resolves (see Cargo.lock).
+magicblock-magic-program-api = "=0.10.1"
+# Already in the dependency graph at this version (via the Solana 3.x
+# crates); used directly for the on-chain sha256 in `lock_race` because
+# anchor 1.0.2's `solana_program` shim no longer exposes a hash module.
+solana-sha256-hasher = "=3.1.0"
+# Metaplex Core, for the trophy collectible minted by `claim_trophy`.
+# Exact version used by the official gachapon example; resolves against
+# solana-program 3.0.0 in this graph (verified in the example's lock).
+mpl-core = "=0.12.1"
+
+[dev-dependencies]
+litesvm = "0.10.0"
+solana-message = "3.0.1"
+solana-transaction = "3.0.2"
+solana-signer = "3.0.0"
+solana-keypair = "3.0.1"
+
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

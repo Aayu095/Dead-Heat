@@ -1,0 +1,7 @@
+# The MagicSVM test harness compiles the Solana 4.x host crates, which need a
+# newer rustc than the program's pinned 1.89.0 (solana-syscalls 4.2.2 uses
+# MaybeUninit::write_copy_of_slice, unstable on 1.89). This override applies
+# ONLY inside this test crate; the program keeps the docs' 1.89.0 pin.
+[toolchain]
+channel = "stable"
+profile = "minimal"

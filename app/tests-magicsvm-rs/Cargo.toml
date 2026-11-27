@@ -1,0 +1,24 @@
+[package]
+name = "dead-heat-magicsvm-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+anchor-lang = "=1.0.2"
+magicsvm = "0.3.0"
+test-utils = { path = "../../ref/magicblock-examples/test-utils/rust", features = ["anchor"] }
+dead-heat = { path = "../programs/dead-heat", features = ["no-entrypoint"] }
+session-keys = { version = "3.1.1", features = ["no-entrypoint"] }
+solana-address = "~2.6.1"
+solana-clock = "3"
+solana-hash = "~4.5.0"
+solana-instruction = { version = "~3.4.0", features = ["bincode"] }
+solana-keypair = "3.1.2"
+solana-message = "4.2.4"
+solana-native-token = "3.0.0"
+solana-signer = "3.0.1"
+solana-transaction = { version = "4.1.5", features = ["verify"] }
+solana-transaction-error = "3"
