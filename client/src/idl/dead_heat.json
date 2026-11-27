@@ -1,0 +1,2038 @@
+{
+  "address": "HwZdVSmKfR4uMzMWSuoJyJwf6xSJxhcX5gaVJJKNZj5G",
+  "metadata": {
+    "name": "dead_heat",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "apply_bet",
+      "docs": [
+        "Apply a bet in the ER. Authorized either by the bettor's own",
+        "signature or by the bettor's session key presenting a valid",
+        "session token (see `ApplyBet` in instructions/apply_bet.rs)."
+      ],
+      "discriminator": [
+        112,
+        31,
+        125,
+        9,
+        34,
+        57,
+        128,
+        120
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "bettor",
+          "docs": [
+            "Bet PDA's seeds and as the session token's authority."
+          ]
+        },
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "race"
+              },
+              {
+                "kind": "account",
+                "path": "bettor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "callback_lock_race",
+      "discriminator": [
+        154,
+        194,
+        136,
+        122,
+        73,
+        174,
+        107,
+        245
+      ],
+      "accounts": [
+        {
+          "name": "vrf_program_identity",
+          "docs": [
+            "Scoped VRF identity PDA, bound to this program. Its presence as a signer proves",
+            "the callback was issued by the VRF program for this program."
+          ],
+          "signer": true
+        },
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "randomness",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim_payout",
+      "discriminator": [
+        127,
+        240,
+        132,
+        62,
+        227,
+        198,
+        146,
+        133
+      ],
+      "accounts": [
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "race"
+              },
+              {
+                "kind": "account",
+                "path": "bettor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bettor",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim_trophy",
+      "discriminator": [
+        88,
+        42,
+        164,
+        34,
+        43,
+        126,
+        16,
+        64
+      ],
+      "accounts": [
+        {
+          "name": "race",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "race"
+              },
+              {
+                "kind": "account",
+                "path": "bettor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bettor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "trophy_asset",
+          "docs": [
+            "this instruction. Its address is a PDA of this program (seeds",
+            "checked by Anchor); the program signs for it in the Core CPI."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  111,
+                  112,
+                  104,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "race"
+              },
+              {
+                "kind": "account",
+                "path": "bettor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "trophy_authority",
+          "docs": [
+            "Anchor); signs the Core CPI alongside the asset."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  111,
+                  112,
+                  104,
+                  121,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mpl_core_program",
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "commit_race",
+      "discriminator": [
+        29,
+        149,
+        185,
+        228,
+        148,
+        229,
+        218,
+        178
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "crank_lock_race",
+      "discriminator": [
+        19,
+        31,
+        55,
+        171,
+        167,
+        193,
+        221,
+        24
+      ],
+      "accounts": [
+        {
+          "name": "crank_signer",
+          "signer": true
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "used (to derive the expected crank signer PDA)."
+          ]
+        },
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "oracle_queue",
+          "docs": [
+            "the VRF program when it processes the request."
+          ],
+          "writable": true
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "delegate_bet",
+      "discriminator": [
+        55,
+        176,
+        95,
+        121,
+        115,
+        103,
+        253,
+        251
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "signer": true
+        },
+        {
+          "name": "race"
+        },
+        {
+          "name": "bettor"
+        },
+        {
+          "name": "buffer_bet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "bet"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                251,
+                181,
+                63,
+                151,
+                98,
+                160,
+                204,
+                212,
+                40,
+                182,
+                97,
+                133,
+                172,
+                245,
+                128,
+                126,
+                199,
+                70,
+                135,
+                231,
+                50,
+                214,
+                142,
+                169,
+                181,
+                60,
+                3,
+                112,
+                36,
+                20,
+                116,
+                47
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_bet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "bet"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_bet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "bet"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "bet",
+          "writable": true
+        },
+        {
+          "name": "owner_program",
+          "address": "HwZdVSmKfR4uMzMWSuoJyJwf6xSJxhcX5gaVJJKNZj5G"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delegate_race",
+      "discriminator": [
+        143,
+        209,
+        21,
+        239,
+        142,
+        60,
+        93,
+        209
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "signer": true
+        },
+        {
+          "name": "buffer_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                251,
+                181,
+                63,
+                151,
+                98,
+                160,
+                204,
+                212,
+                40,
+                182,
+                97,
+                133,
+                172,
+                245,
+                128,
+                126,
+                199,
+                70,
+                135,
+                231,
+                50,
+                214,
+                142,
+                169,
+                181,
+                60,
+                3,
+                112,
+                36,
+                20,
+                116,
+                47
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_pda",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pda"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "pda",
+          "docs": [
+            "delegation program; the account address is derived from the seeds",
+            "passed to `delegate_pda` in the handler)."
+          ],
+          "writable": true
+        },
+        {
+          "name": "owner_program",
+          "address": "HwZdVSmKfR4uMzMWSuoJyJwf6xSJxhcX5gaVJJKNZj5G"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_jackpot",
+      "discriminator": [
+        157,
+        13,
+        202,
+        41,
+        170,
+        219,
+        207,
+        179
+      ],
+      "accounts": [
+        {
+          "name": "jackpot",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_race",
+      "discriminator": [
+        12,
+        16,
+        142,
+        69,
+        46,
+        238,
+        139,
+        31
+      ],
+      "accounts": [
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        },
+        {
+          "name": "betting_window_secs",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "lock_race",
+      "discriminator": [
+        233,
+        66,
+        157,
+        161,
+        246,
+        216,
+        116,
+        109
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "oracle_queue",
+          "docs": [
+            "validated by the VRF program when it processes the request."
+          ],
+          "writable": true
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "open_bet",
+      "discriminator": [
+        95,
+        107,
+        153,
+        81,
+        249,
+        90,
+        124,
+        56
+      ],
+      "accounts": [
+        {
+          "name": "race",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "race"
+              },
+              {
+                "kind": "account",
+                "path": "bettor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bettor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        },
+        {
+          "name": "horse",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "place_bet",
+      "discriminator": [
+        222,
+        62,
+        67,
+        220,
+        63,
+        166,
+        126,
+        33
+      ],
+      "accounts": [
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bet",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "race"
+              },
+              {
+                "kind": "account",
+                "path": "bettor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bettor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        },
+        {
+          "name": "horse",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "process_undelegation",
+      "discriminator": [
+        196,
+        28,
+        41,
+        206,
+        48,
+        37,
+        51,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "base_account",
+          "writable": true
+        },
+        {
+          "name": "buffer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  110,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101,
+                  45,
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_account"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                181,
+                183,
+                0,
+                225,
+                242,
+                87,
+                58,
+                192,
+                204,
+                6,
+                34,
+                1,
+                52,
+                74,
+                207,
+                151,
+                184,
+                53,
+                6,
+                235,
+                140,
+                229,
+                25,
+                152,
+                204,
+                98,
+                126,
+                24,
+                147,
+                128,
+                167,
+                62
+              ]
+            }
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "account_seeds",
+          "type": {
+            "vec": "bytes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "schedule_lock_race",
+      "discriminator": [
+        112,
+        154,
+        235,
+        240,
+        183,
+        228,
+        32,
+        166
+      ],
+      "accounts": [
+        {
+          "name": "magic_program"
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "The task authority: the crank task is registered under this",
+            "signer, and the crank signer PDA is derived from it."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "crank_signer",
+          "docs": [
+            "derivation so the scheduled instruction names the real PDA."
+          ]
+        },
+        {
+          "name": "race",
+          "docs": [
+            "Unchecked (mirroring the crank-counter example) to avoid Anchor",
+            "re-serializing the account around the scheduling CPI."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "oracle_queue",
+          "docs": [
+            "instruction."
+          ],
+          "writable": true
+        },
+        {
+          "name": "program_identity",
+          "docs": [
+            "instruction, where it signs the VRF request via PDA seeds (see",
+            "`crank_lock_race`). Read-only, exactly as the `#[vrf]` macro",
+            "declares it in `lock_race`/`crank_lock_race`."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "docs": [
+            "instruction (which validates it as a `Program` on execution)."
+          ]
+        },
+        {
+          "name": "slot_hashes",
+          "docs": [
+            "instruction (which validates its address on execution)."
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        },
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "ScheduleLockArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "settle_race",
+      "discriminator": [
+        172,
+        32,
+        72,
+        212,
+        155,
+        33,
+        161,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "jackpot",
+          "docs": [
+            "The Golden Jackpot singleton; see the handler doc above."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "docs": [
+            "Pays the transaction fee; no authority over the race is implied."
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "undelegate_race",
+      "discriminator": [
+        27,
+        37,
+        211,
+        104,
+        25,
+        53,
+        144,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "race",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "race_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "race_id",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Bet",
+      "discriminator": [
+        147,
+        23,
+        35,
+        59,
+        15,
+        75,
+        155,
+        32
+      ]
+    },
+    {
+      "name": "Jackpot",
+      "discriminator": [
+        140,
+        46,
+        88,
+        182,
+        39,
+        85,
+        23,
+        131
+      ]
+    },
+    {
+      "name": "Race",
+      "discriminator": [
+        114,
+        93,
+        186,
+        119,
+        99,
+        123,
+        162,
+        192
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidHorse",
+      "msg": "Horse index out of range"
+    },
+    {
+      "code": 6001,
+      "name": "ZeroAmount",
+      "msg": "Bet amount must be greater than zero"
+    },
+    {
+      "code": 6002,
+      "name": "RaceNotOpen",
+      "msg": "Race is not open for betting"
+    },
+    {
+      "code": 6003,
+      "name": "PotOverflow",
+      "msg": "Total pot overflow"
+    },
+    {
+      "code": 6004,
+      "name": "RaceNotBetting",
+      "msg": "Race is not in the Betting state"
+    },
+    {
+      "code": 6005,
+      "name": "RaceNotLocked",
+      "msg": "Race is not in the Locked state"
+    },
+    {
+      "code": 6006,
+      "name": "SeedAlreadyRevealed",
+      "msg": "Seed already revealed for this race"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidCrankSigner",
+      "msg": "Signer is not the crank signer PDA for this authority"
+    },
+    {
+      "code": 6008,
+      "name": "RaceNotSettled",
+      "msg": "Race is not in the Settled state"
+    },
+    {
+      "code": 6009,
+      "name": "SeedNotRevealed",
+      "msg": "Seed has not been revealed for this race yet"
+    },
+    {
+      "code": 6010,
+      "name": "BetNotApplied",
+      "msg": "Bet was never applied into the race's tote"
+    },
+    {
+      "code": 6011,
+      "name": "AlreadyClaimed",
+      "msg": "This bet's payout has already been claimed"
+    },
+    {
+      "code": 6012,
+      "name": "NotWinningBet",
+      "msg": "Bet did not back the winning horse"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidBetAccount",
+      "msg": "Account passed to settlement is not an applied bet of this race"
+    },
+    {
+      "code": 6014,
+      "name": "BetCountMismatch",
+      "msg": "Settlement must be given every applied bet account of the race"
+    },
+    {
+      "code": 6015,
+      "name": "PayoutNotClaimed",
+      "msg": "Claim the payout before claiming the trophy"
+    },
+    {
+      "code": 6016,
+      "name": "TrophyAlreadyClaimed",
+      "msg": "This bet's trophy has already been claimed"
+    },
+    {
+      "code": 6017,
+      "name": "RolledOver",
+      "msg": "This race's pot rolled over into the Golden Jackpot; no payout is claimable"
+    }
+  ],
+  "types": [
+    {
+      "name": "Bet",
+      "docs": [
+        "A single bettor's position in a race.",
+        "PDA seeds: [BET_SEED, race.key(), bettor.key()] — one bet per bettor",
+        "per race at this step (a second bet from the same bettor fails on init)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "race",
+            "type": "pubkey"
+          },
+          {
+            "name": "bettor",
+            "type": "pubkey"
+          },
+          {
+            "name": "horse",
+            "type": "u8"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "applied",
+            "docs": [
+              "Set once the bet has been applied into the race's tote by `apply_bet`",
+              "(the ER-side half of the bet flow; see `open_bet`). Bets placed via",
+              "the base-layer `place_bet` are applied immediately by construction and",
+              "also carry `applied = true`."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "claimed",
+            "docs": [
+              "Set by `claim_payout` once this bet's payout has been paid to the",
+              "bettor. A second claim is rejected, so a Bet PDA can be paid at",
+              "most once. Only meaningful for applied bets on a Settled race."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "trophy_claimed",
+            "docs": [
+              "Set by `claim_trophy` once the winning bettor has minted this",
+              "bet's trophy collectible. One trophy per Bet PDA, ever."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Jackpot",
+      "docs": [
+        "The Golden Jackpot: a singleton PDA (seeds: [JACKPOT_SEED]) that",
+        "accumulates race pots and pays them forward. Created once by the",
+        "operator via `init_jackpot`.",
+        "",
+        "The account's lamports ARE the jackpot: `amount` mirrors the",
+        "lamports held on top of the account's rent-exempt reserve — the",
+        "same accounting convention as `Race.total_pot`. `settle_race` is",
+        "the only instruction that moves the balance: a race nobody won",
+        "rolls its whole pot in; the next race with winning bettors drains",
+        "the whole balance into its pot (recorded as that race's",
+        "`jackpot_added`)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount",
+            "docs": [
+              "Jackpot balance in lamports (the lamports this account holds",
+              "above its rent-exempt reserve)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Race",
+      "docs": [
+        "One race's tote state. PDA seeds: [RACE_SEED, race_id.to_le_bytes()].",
+        "The account also custodies the pot: bets transfer lamports into it."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "race_id",
+            "type": "u64"
+          },
+          {
+            "name": "state",
+            "type": {
+              "defined": {
+                "name": "RaceState"
+              }
+            }
+          },
+          {
+            "name": "total_pot",
+            "docs": [
+              "Sum of all bet amounts, in lamports. Mirrors the lamports held by",
+              "this account on top of its rent-exempt reserve."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "winning_horse",
+            "docs": [
+              "Winning horse index, derived from the revealed seed by",
+              "`winning_horse_from_seed`; meaningful only once `seed_revealed`."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "seed_commit",
+            "docs": [
+              "Commitment to this race's VRF request, written by `lock_race`",
+              "*before* the randomness exists: sha256 of the request's caller seed",
+              "bound to this race's PDA. The caller seed is not the secret — the",
+              "oracle's output is unpredictable regardless — but the commitment",
+              "makes the exact request that was fired for this race auditable",
+              "after the reveal."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "seed",
+            "docs": [
+              "The revealed VRF randomness for this race, written by the VRF",
+              "callback (`callback_lock_race`). All zeros until `seed_revealed`.",
+              "Bettors cannot know this value before betting closes: it is only",
+              "produced by the oracle after `lock_race` has ended the Betting",
+              "state."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "seed_revealed",
+            "docs": [
+              "True once the VRF callback has stored the revealed seed. Guards",
+              "against a second callback overwriting the result."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "betting_closes_at",
+            "docs": [
+              "Unix timestamp at which the betting window ends and the crank may",
+              "lock this race (`crank_lock_race`). Set by `initialize_race` from",
+              "its betting-window argument; 0 means no scheduled lock — the race",
+              "can then only be locked manually via `lock_race`."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bets_applied",
+            "docs": [
+              "How many bets have been applied into this race's tote (incremented",
+              "by `apply_bet` and by the base-layer `place_bet`, which applies by",
+              "construction). `settle_race` requires exactly this many Bet",
+              "accounts as remaining accounts, so the payout basis it records is",
+              "provably computed over the complete set of applied bets — an",
+              "omitted bet account makes settlement fail, not mis-pay."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "total_winning_stake",
+            "docs": [
+              "Payout basis recorded by `settle_race`: the sum of applied stakes",
+              "that backed the winning horse. Together with `total_pot` and",
+              "`jackpot_added` (both final once the race is Settled) this fully",
+              "determines every payout: a winning bet of `stake` pays",
+              "`stake * (total_pot + jackpot_added) / total_winning_stake`",
+              "(see `pari_mutuel_payout`). Zero until the race is Settled; a",
+              "Settled race with `total_winning_stake == 0` had NO applied bet",
+              "on the winner — its pot was rolled into the Golden Jackpot at",
+              "settle time and claims against it are rejected (`RolledOver`)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "dead_heat",
+            "docs": [
+              "True when this race's seed produced a DEAD HEAT: the primary",
+              "winner and `tied_rival` tied at the line and the stored",
+              "`winning_horse` is the winner of the sudden-death sprint between",
+              "them (see `derive_race_outcome`). Set by the VRF callback;",
+              "meaningful only once `seed_revealed`."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "tied_rival",
+            "docs": [
+              "The horse that tied with the primary winner in a dead heat and",
+              "ran the sudden-death sprint against it. Deterministically",
+              "derived from the seed by `derive_race_outcome` (never equal to",
+              "the primary winner); meaningful only when `dead_heat` is true."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "jackpot_added",
+            "docs": [
+              "Golden Jackpot lamports moved into this race by `settle_race`",
+              "(settlement v2): when the race has winning bettors, the entire",
+              "jackpot balance joins the distributable pot and is recorded",
+              "here, so claims pay out of `total_pot + jackpot_added`. Zero",
+              "for races settled while the jackpot was empty, and for races",
+              "that themselves rolled over (their pot went the other way)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RaceState",
+      "docs": [
+        "Lifecycle of a race. Settlement (locking, winner, payout math) lands in a",
+        "later build step; for now races are created in `Betting` and bets are",
+        "only accepted while a race is in that state."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Betting"
+          },
+          {
+            "name": "Locked"
+          },
+          {
+            "name": "Settled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ScheduleLockArgs",
+      "docs": [
+        "Arguments for `schedule_lock_race`, mirroring the official crank-counter",
+        "example's `ScheduleIncrementArgs`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "task_id",
+            "docs": [
+              "Task id (unique per scheduling authority). By convention the race",
+              "id is used, so each race has at most one lock task per authority."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "execution_interval_millis",
+            "docs": [
+              "How often the task fires `crank_lock_race`, in milliseconds. The",
+              "instruction is a no-op until the race's betting window has ended,",
+              "so a short interval simply polls the deadline."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "iterations",
+            "docs": [
+              "How many times the task fires before it is dropped. Size it to",
+              "cover the betting window at the chosen interval (plus slack for",
+              "the final locking execution); post-lock executions are no-ops."
+            ],
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SessionTokenV2",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "target_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "session_signer",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_payer",
+            "type": "pubkey"
+          },
+          {
+            "name": "valid_until",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}

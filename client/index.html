@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DEAD HEAT — On-chain Tote Racing</title>
+  </head>
+  <body>
+    <!-- ================= TITLE / OPENING SCREEN ================= -->
+    <div id="title-screen">
+      <div id="title-holder"></div>
+      <div class="title-scrim"></div>
+      <div class="title-content">
+        <h1 class="logo" data-text="DEAD HEAT">DEAD HEAT</h1>
+        <div class="title-ribbon">★ PARI-MUTUEL RACING ★</div>
+        <div class="title-tagline">POWERED BY MAGICBLOCK · EPhemeral ROLLUPS + VRF</div>
+        <button id="play-btn"><span class="play-tri"></span>PLAY</button>
+        <div class="title-secondary">
+          <button id="howto-btn" class="btn chip">HOW TO PLAY</button>
+          <button id="title-sound-btn" class="btn chip">SOUND ON</button>
+        </div>
+      </div>
+      <div class="title-foot">
+        <span class="tag">LOCAL DEMO</span>
+        <span>Devnet play-money demo — no real funds move. On-chain, the tote runs on MagicBlock
+          Ephemeral Rollups and the winner is drawn by VRF.</span>
+      </div>
+      <div id="howto-overlay" class="hidden">
+        <div class="howto-panel">
+          <div class="howto-title">HOW TO PLAY</div>
+          <ol class="howto-steps">
+            <li><b>Pick a runner.</b> Tap a horse on the tote board and set your stake.</li>
+            <li><b>Beat the gate.</b> Bets close when the countdown ends — session keys make
+              every bet one tap.</li>
+            <li><b>VRF calls the race.</b> The winning seed is committed on-chain
+              <i>before</i> the lock and revealed after it, so nobody can rig the draw.
+              If two horses dead-heat at the line, they <b>duel past the line</b> — the pair runs on, winner takes all.</li>
+            <li><b>Winners split the pot.</b> Back the winner to claim your pari-mutuel
+              share — plus a trophy for the cabinet. If nobody backed the winner, the whole
+              pot rolls into the <b>GOLDEN JACKPOT</b> for the next backed race.</li>
+          </ol>
+          <button id="howto-close" class="btn gold big">GOT IT</button>
+        </div>
+      </div>
+    </div>
+    <!-- stall-gate doors for the PLAY transition (parked off-screen) -->
+    <div id="gate-transition"><div class="gate-door left"></div><div class="gate-door right"></div></div>
+
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">
+          <div class="brand-stack">
+            <span class="brand-name">DEAD HEAT</span>
+            <span class="brand-ribbon">★ PARI-MUTUEL RACING ★</span>
+          </div>
+          <span class="tag" id="mode-tag">LOCAL DEMO</span>
+        </div>
+        <div class="top-actions">
+          <button id="home-btn" class="btn chip">← HOME</button>
+          <span id="race-label">Race #1</span>
+          <button id="sound-btn" class="btn chip">SOUND ON</button>
+          <button id="session-btn" class="btn chip" disabled>Create session</button>
+          <button id="mode-btn" class="btn chip">DEVNET mode</button>
+          <button id="wallet-btn" class="btn gold">Connect wallet</button>
+          <!-- Step 20: the persistent COLLECT counter — appears whenever
+               unclaimed winnings (or a trophy) are waiting, and stays
+               until collected, across races and sessions. -->
+          <button id="collect-btn" class="btn gold hidden">COLLECT · 0 SOL</button>
+        </div>
+      </header>
+
+      <div id="global-ribbon" class="hidden"></div>
+
+      <main>
+        <section id="stage">
+          <div id="game-holder"></div>
+          <div class="jackpot-card" id="jackpot-card">
+            <div class="jackpot-label">★ GOLDEN JACKPOT ★</div>
+            <div class="jackpot-value" id="jackpot-value">0 SOL</div>
+            <div class="jackpot-sub">unbacked pots roll in — the next backed winner takes it all</div>
+          </div>
+          <div class="pot-card">
+            <div class="pot-label">TOTAL POT</div>
+            <div class="pot-value" id="pot-value">0 SOL</div>
+            <div class="pot-sub" id="pot-sub">8 runners · winner takes the pool share</div>
+          </div>
+          <div id="stage-bar">
+            <div class="cd-frame"><div class="cd-inner">
+              <div id="state-label">AT THE GATE</div>
+              <div id="countdown-track"><div id="countdown-bar"></div></div>
+              <div id="countdown-text"></div>
+            </div></div>
+          </div>
+          <!-- Step 20: the anticipation beat — a placed bet announces itself -->
+          <div id="bet-banner" class="hidden"></div>
+          <div id="result-banner" class="hidden"></div>
+          <section id="ticker">
+            <span class="ticker-label">RACE FEED</span>
+            <div class="ticker-viewport"><div id="feed">The tote is quiet — for now.</div></div>
+          </section>
+        </section>
+
+        <section id="deck">
+          <div id="slip-chip"><span class="slip-chip-label">BET SLIP</span><span id="slip-body">Pick a runner from the board</span></div>
+          <div class="deck-inner">
+          <div class="deck-main">
+            <div class="stake-col">
+              <div class="stake-top">
+                <span class="stake-label">STAKE</span>
+                <div class="amount-row">
+                  <input id="amount" type="number" min="0.01" step="0.01" value="0.25" />
+                  <span class="unit">SOL</span>
+                </div>
+              </div>
+              <div class="chips" id="chips">
+                <button data-sol="0.05">0.05</button>
+                <button data-sol="0.1">0.1</button>
+                <button data-sol="0.25">0.25</button>
+                <button data-sol="0.5">0.5</button>
+                <button data-sol="1">1.0</button>
+              </div>
+              <div id="slip-note">One bet per race.</div>
+            </div>
+            <div id="runners"></div>
+            <button id="place-btn" class="btn place" data-sub="PICK A RUNNER FIRST" disabled>PLACE BET</button>
+          </div>
+          <div id="cashier">
+            <span class="cashier-label">★ CASHIER ★</span>
+            <span class="cashier-item">Balance <b id="balance">—</b></span>
+            <span id="session-state">No session — bets need a wallet signature</span>
+            <button id="formbook-btn" class="btn gold fb-open">★ FORM BOOK</button>
+            <button id="history-btn" class="btn gold fb-open">★ MY HISTORY</button>
+            <div id="my-bets"></div>
+          </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= FORM BOOK (Step 12C) =================
+         Per-horse form, race history and the how-it-works notes live
+         on their OWN full-screen board — the way games do it — never
+         stacked under the deck. The race keeps running underneath. -->
+    <div id="formbook" class="hidden">
+      <div class="fb-panel">
+        <div class="fb-head">
+          <div class="fb-title-stack">
+            <span class="fb-title">★ FORM BOOK ★</span>
+            <span class="fb-sub">on-chain tote racing · MagicBlock ER + VRF</span>
+          </div>
+          <button id="formbook-close" class="btn gold">✕ BACK TO THE RACE</button>
+        </div>
+        <div class="fb-tabs">
+          <button class="fb-tab active" data-tab="form">FORM GUIDE</button>
+          <button class="fb-tab" data-tab="history">RECENT RACES</button>
+          <button class="fb-tab" data-tab="how">HOW IT WORKS</button>
+        </div>
+        <div class="fb-page" id="fb-page-form">
+          <div class="fg-source" id="fg-source">Built from real completed races only</div>
+          <div id="fg-rows"></div>
+        </div>
+        <div class="fb-page hidden" id="fb-page-history">
+          <div class="fg-source">Every race this tote has settled — newest first</div>
+          <div id="fg-history"></div>
+        </div>
+        <div class="fb-page hidden" id="fb-page-how">
+          <div class="fb-how">
+            <div class="fb-how-row"><b>Ephemeral Rollups</b> hold the live tote</div>
+            <div class="fb-how-row"><b>VRF</b> draws the winner — seed committed before the lock, revealed after</div>
+            <div class="fb-how-row"><b>Global Shared Pot</b> — one race, one pot, every bettor</div>
+            <div class="fb-how-row"><b>Golden Jackpot</b> — unbacked pots roll over until a backed winner takes them</div>
+            <div class="fb-how-row"><b>Dead Heat → The Duel</b> — a tie at the line is settled by the tied pair running on past it, winner takes all</div>
+            <div class="fb-how-row"><b>Form Guide</b> — built from real races only — no invented numbers</div>
+          </div>
+          <div class="fb-note" id="fb-note"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MY HISTORY (Step 20) =================
+         The player's own shelf: their bets, their results, their
+         trophies — on its own board like the FORM BOOK, never
+         stacked on the main screen. -->
+    <div id="historybook" class="hidden">
+      <div class="fb-panel">
+        <div class="fb-head">
+          <div class="fb-title-stack">
+            <span class="fb-title">★ MY HISTORY ★</span>
+            <span class="fb-sub">your bets · your results · your trophies</span>
+          </div>
+          <button id="history-close" class="btn gold">✕ BACK TO THE RACE</button>
+        </div>
+        <div id="hist-summary" class="hist-summary"></div>
+        <div class="hist-sec">★ TROPHY SHELF ★</div>
+        <div id="hist-trophies"></div>
+        <div class="hist-sec">YOUR BETS</div>
+        <div id="hist-rows"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

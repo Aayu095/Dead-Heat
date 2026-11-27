@@ -1,0 +1,918 @@
+/* ================================================================
+   DEAD HEAT — Step 10: ARCADE CARNIVAL design system.
+   Palette, fonts and component styles lifted from
+   design-concepts/mockup-1-arcade.html (the user's chosen direction):
+   azure sky, confetti crowd, emerald infield, warm dirt; navy ink
+   panels (#141433) with gold (#ffd21f) trim; chunky Alfa Slab /
+   Bebas Neue display type over Archivo body text.
+   Step 11 (richness pass): wooden signboard top bar, structured
+   in-scene grandstand, deep glossy buttons, cashier counter strip
+   and the one-line race-feed ticker.
+   ================================================================ */
+@font-face { font-family: 'Alfa Slab One'; src: url('/fonts/AlfaSlabOne-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Bebas Neue'; src: url('/fonts/BebasNeue-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('/fonts/Archivo-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('/fonts/Archivo-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('/fonts/Archivo-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+
+:root {
+  --ink: #141433;
+  --ink-2: #101028;
+  --ink-3: #0a0a1e;
+  --gold: #ffd21f;
+  --gold-deep: #ff9d00;
+  --gold-dark: #7a1503;
+  --red: #f43f38;
+  --red-deep: #c81e14;
+  --red-dark: #7c0f08;
+  --alert: #ff5347;
+  --green: #3ddc5a;
+  --green-mid: #12a24a;
+  --green-deep: #0c7a36;
+  --green-dark: #063d1c;
+  --sky-txt: #9fd8ff;
+  --muted: #97a3cc;
+  --cream: #ffffff;
+  --font-display: 'Alfa Slab One', Georgia, serif;
+  --font-num: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: var(--font-body);
+  color: var(--cream);
+  background:
+    radial-gradient(1100px 480px at 50% -120px, rgba(77, 178, 247, 0.22), transparent 60%),
+    linear-gradient(180deg, #0d1030, var(--ink-3) 320px);
+  /* Step 12D full-bleed: the page is a fixed 100vh flex column — the
+     stage flexes to fill whatever the chrome leaves, so the page can
+     never scroll; overflow is hidden as a structural guarantee. */
+  overflow: hidden;
+}
+
+/* Step 12D: full-width flex column (was a 1360px centred column with
+   navy margins). Top bar + ribbon take their natural height, <main>
+   flexes, the stage takes every leftover pixel. */
+#app {
+  width: 100%; height: 100vh; margin: 0; padding: 4px 10px;
+  display: flex; flex-direction: column;
+}
+
+/* ---------- shared logo treatment (mockup) ---------- */
+.logo-text {
+  background: linear-gradient(180deg, #fff3b0 8%, var(--gold) 38%, var(--gold-deep) 72%, #ff6a00 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- top bar — arcade marquee signboard (Step 11) ----------
+   A warm wooden board with gold trim and corner bolts; the logo is set
+   into it and the controls hang on it as badges, not web buttons. */
+#topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap;
+  background:
+    radial-gradient(circle 6px at 18px 18px, #fff3b0 0%, var(--gold) 45%, #8a5a06 78%, rgba(90, 50, 5, 0) 100%),
+    radial-gradient(circle 6px at calc(100% - 18px) 18px, #fff3b0 0%, var(--gold) 45%, #8a5a06 78%, rgba(90, 50, 5, 0) 100%),
+    radial-gradient(circle 6px at 18px calc(100% - 18px), #fff3b0 0%, var(--gold) 45%, #8a5a06 78%, rgba(90, 50, 5, 0) 100%),
+    radial-gradient(circle 6px at calc(100% - 18px) calc(100% - 18px), #fff3b0 0%, var(--gold) 45%, #8a5a06 78%, rgba(90, 50, 5, 0) 100%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 3px, transparent 3px 90px),
+    linear-gradient(180deg, #7c4218, #5a2c0d 55%, #6d3712);
+  border: 3px solid #e8a812; border-radius: 14px;
+  padding: 4px 14px; margin-bottom: 5px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 220, 160, 0.35), inset 0 -6px 12px rgba(0, 0, 0, 0.35);
+}
+.brand { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
+/* Step 12D: the brand stack goes horizontal — logo and ribbon side by
+   side — so the signboard is one slim row (~52px) as mocked. The board
+   itself (wood, bolts, gold trim) is unchanged Step 11 character. */
+.brand-stack { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.brand-name {
+  font-family: var(--font-display); font-size: 27px; line-height: 0.95; letter-spacing: 1px;
+  background: linear-gradient(180deg, #fff3b0 8%, var(--gold) 38%, var(--gold-deep) 72%, #ff6a00 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(2px 2px 0 var(--gold-dark)) drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.28));
+  white-space: nowrap;
+}
+.brand-ribbon {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--red), var(--red-deep));
+  color: #fff; font-weight: 900; font-size: 11px; letter-spacing: 2.5px;
+  padding: 3px 9px 4px; border-radius: 4px;
+  box-shadow: 0 3px 0 var(--red-dark);
+  transform: rotate(-1.2deg);
+  white-space: nowrap;
+}
+.tag {
+  font-family: var(--font-num); font-size: 14.5px; letter-spacing: 1.2px;
+  padding: 3px 8px 2px; border-radius: 8px; vertical-align: middle;
+  background: var(--ink); color: var(--gold); border: 2px solid var(--gold);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+.tag.devnet { background: #123a5c; color: #a8d8ff; border-color: #40b4ff; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+/* the race label is a gold coin badge on the board */
+#race-label {
+  background: radial-gradient(circle at 35% 30%, #fff3b0, var(--gold) 55%, #e8a812);
+  color: #4a2a00; border: 2px solid #8a5a06; border-radius: 99px;
+  font-family: var(--font-num); font-size: 19px; letter-spacing: 2px;
+  padding: 4px 11px 2px; white-space: nowrap;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(255, 248, 214, 0.65), inset 0 -4px 6px rgba(122, 77, 3, 0.45);
+  text-shadow: 0 1px 0 rgba(255, 248, 214, 0.7);
+}
+/* the board's controls are deep-red badges with a gold star rivet */
+#topbar .btn { padding: 6px 10px 5px; font-size: 16px; }
+#topbar .btn.chip {
+  background: linear-gradient(180deg, #a52a1c, #7c150c 60%, #5f0f08);
+  border-color: #ffb03a;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 2px rgba(255, 176, 58, 0.25);
+}
+#topbar .btn.chip::before {
+  content: '★'; color: var(--gold); font-size: 12px; margin-right: 7px;
+  vertical-align: 2px; text-shadow: 0 0 6px rgba(255, 210, 31, 0.8);
+}
+#topbar .btn.gold {
+  box-shadow: 0 4px 0 #7c4d03, inset 0 1px 0 #fff8d6, inset 0 0 0 2px rgba(122, 77, 3, 0.35);
+}
+#topbar .btn.gold:active:not(:disabled) { box-shadow: 0 1px 0 #7c4d03, inset 0 1px 0 #fff8d6, inset 0 0 0 2px rgba(122, 77, 3, 0.35); }
+
+/* ---------- buttons — chunky arcade chips ---------- */
+.btn {
+  font-family: var(--font-num); font-size: 17.5px; letter-spacing: 1.6px;
+  cursor: pointer; border-radius: 10px; padding: 10px 16px 8px;
+  background: var(--ink); color: #fff;
+  border: 2px solid rgba(255, 210, 31, 0.65);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.18); border-color: var(--gold); }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.gold {
+  background: linear-gradient(180deg, #ffe97a, var(--gold) 55%, var(--gold-deep));
+  color: #4a2a00; border-color: #b97e06;
+  box-shadow: 0 4px 0 #7c4d03, inset 0 1px 0 #fff8d6;
+}
+.btn.gold:active:not(:disabled) { box-shadow: 0 1px 0 #7c4d03, inset 0 1px 0 #fff8d6; }
+.btn.big { width: 100%; font-size: 20px; padding: 12px 12px 10px; letter-spacing: 2px; }
+
+/* ---------- stage + overlays ---------- */
+/* Step 12D full-bleed: <main> is the flexing middle of the 100vh
+   column; the stage takes every pixel between the ribbon and the
+   deck — full width, no letterbox, no navy margins, no fixed 16:9
+   box. The Phaser game runs in EXPAND mode, so its logical height
+   stays 720 (the Step 11 scene geometry is untouched) while the
+   logical width grows to fill the wider stage. */
+main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#stage {
+  position: relative;
+  flex: 1 1 auto; min-height: 0; width: 100%;
+  container-type: inline-size;
+}
+#game-holder {
+  position: absolute; inset: 0;
+  border: 3px solid #0d0d24; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(255, 210, 31, 0.35), 0 18px 44px rgba(0, 0, 0, 0.5);
+  background: #4db2f7;
+}
+#game-holder canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* glowing pot panel, top-right over the scene (mockup .pot) —
+   Step 12E: shrunk ~18% on the user's order (less sky covered) */
+.pot-card {
+  position: absolute; top: 14px; right: 14px; z-index: 4;
+  background: linear-gradient(180deg, #1d1d42, var(--ink-2));
+  border: 3px solid var(--gold); border-radius: 14px;
+  padding: 7px 16px 8px; text-align: right; max-width: 255px;
+  box-shadow: 0 0 22px rgba(255, 210, 31, 0.45), 0 8px 0 rgba(0, 0, 0, 0.35);
+}
+.pot-label { font-weight: 900; font-size: 12.5px; letter-spacing: 3px; color: var(--gold); }
+.pot-value {
+  font-family: var(--font-num); font-size: 42px; line-height: 1; color: #fff;
+  text-shadow: 0 0 14px rgba(255, 210, 31, 0.75); white-space: nowrap;
+}
+.pot-sub { color: #bfe6ff; font-size: 12px; font-weight: 700; margin-top: 3px; }
+
+/* hazard-striped countdown ribbon, top-centre over the scene (mockup .countdown) —
+   Step 12E: shrunk ~18% with the corner cards */
+#stage-bar {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 4; width: 400px; max-width: 74%;
+}
+.cd-frame {
+  border-radius: 12px; padding: 5px;
+  background: repeating-linear-gradient(45deg, var(--gold) 0 24px, #161616 24px 48px);
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.32);
+}
+.cd-inner { background: #14142b; border-radius: 8px; padding: 7px 10px 6px; text-align: center; }
+#state-label {
+  font-family: var(--font-num); font-size: 27px; letter-spacing: 2.5px; line-height: 1;
+  color: #fff; white-space: nowrap;
+}
+#state-label::before {
+  content: '●'; color: var(--alert); font-size: 16px; vertical-align: 3px; margin-right: 8px;
+  text-shadow: 0 0 10px rgba(255, 83, 71, 0.9);
+}
+#countdown-track { margin-top: 5px; height: 8px; border-radius: 99px; background: #2c2c4d; overflow: hidden; }
+#countdown-bar {
+  height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, #22c55e, #a3e635, var(--gold));
+  transition: width 0.25s linear;
+}
+#countdown-bar.hot { background: linear-gradient(90deg, var(--alert), #ff8a3c); }
+#countdown-text {
+  margin-top: 3px; font-weight: 700; font-size: 12px; letter-spacing: 2px;
+  color: #bfe6ff; text-transform: uppercase; min-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- result banner — arcade ---------- */
+#result-banner {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  width: min(560px, 92%); z-index: 6;
+  background: rgba(16, 16, 40, 0.97);
+  border: 3px solid var(--gold); border-radius: 16px; padding: 22px 24px 20px;
+  text-align: center; overflow: hidden;
+  box-shadow: 0 0 30px rgba(255, 210, 31, 0.35), 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+#result-banner::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  background: repeating-linear-gradient(45deg, var(--gold) 0 24px, #161616 24px 48px);
+}
+#result-banner.hidden { display: none; }
+#result-banner .rb-kicker { color: var(--gold); letter-spacing: 3px; font-family: var(--font-num); font-size: 17px; }
+#result-banner .rb-winner {
+  font-family: var(--font-display); font-size: 31px; margin: 7px 0 3px; line-height: 1.1;
+  background: linear-gradient(180deg, #fff3b0 8%, var(--gold) 38%, var(--gold-deep) 72%, #ff6a00 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(2px 2px 0 rgba(122, 21, 3, 0.85));
+}
+#result-banner .rb-places { color: var(--sky-txt); font-size: 15.5px; font-weight: 700; line-height: 1.5; }
+#result-banner .rb-mine { margin-top: 10px; font-size: 17.5px; font-weight: 900; }
+#result-banner .rb-mine.win { color: var(--green); }
+#result-banner .rb-mine.lose { color: #ff6b74; }
+#result-banner .btn { margin-top: 14px; }
+
+/* ---------- betting deck (Step 12D: ONE compact row, as mocked —
+   stake column | 8 runner tiles | PLACE BET — over a thin cashier
+   line; was two stacked rows over a taller counter in 12C) ---------- */
+#deck {
+  position: relative; margin-top: 5px; flex: 0 0 auto;
+  background: linear-gradient(180deg, rgba(16, 16, 42, 0.9), var(--ink-3) 36%);
+  border: 2px solid rgba(255, 210, 31, 0.45); border-radius: 16px;
+  padding: 13px 14px 5px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  transition: padding 0.5s ease, margin 0.5s ease, border-width 0.5s ease, box-shadow 0.5s ease;
+}
+/* Step 13 declutter: while a race runs — and while its result is up —
+   the betting deck folds away so the stage takes the freed height
+   and the race becomes the whole show. The fold animates the inner
+   wrapper (max-height + opacity) and the deck's own chrome; the bet
+   slip fades with it. Everything reverses when the next betting
+   window opens. The top bar, the stage cards and the race-feed
+   ticker are outside the deck and stay put. */
+.deck-inner {
+  max-height: 190px; opacity: 1; overflow: hidden;
+  transition: max-height 0.55s ease, opacity 0.4s ease;
+}
+#deck.collapsed {
+  padding-top: 0; padding-bottom: 0; margin-top: 0;
+  border-width: 0; box-shadow: none;
+}
+#deck.collapsed .deck-inner { max-height: 0; opacity: 0; }
+#deck.collapsed #slip-chip { opacity: 0; }
+#slip-chip {
+  position: absolute; top: -14px; right: 24px; z-index: 3;
+  background: #fff; color: var(--ink); border-radius: 10px;
+  padding: 7px 15px; font-size: 14.5px; font-weight: 700;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); transform: rotate(1deg);
+  max-width: min(560px, 80%);
+  transition: opacity 0.3s ease;
+}
+.slip-chip-label { font-family: var(--font-num); font-size: 17px; letter-spacing: 1px; color: var(--red-deep); margin-right: 7px; }
+#slip-body { font-weight: 700; }
+
+.deck-main { display: flex; gap: 12px; align-items: stretch; }
+.stake-col { flex: 0 0 236px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stake-top { display: flex; align-items: center; gap: 10px; }
+.stake-label { font-family: var(--font-num); font-size: 21px; letter-spacing: 3px; color: var(--gold); }
+.chips { display: flex; gap: 5px; }
+.chips button {
+  font-family: var(--font-num); font-size: 15.5px; letter-spacing: 0.5px;
+  padding: 6px 10px 5px; cursor: pointer; border-radius: 99px;
+  border: 2px solid rgba(255, 210, 31, 0.65); background: var(--ink); color: #fff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.42);
+}
+.chips button:hover { border-color: var(--gold); }
+.chips button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.42); }
+.chips button.active { background: linear-gradient(180deg, #ffe97a, var(--gold) 60%, var(--gold-deep)); color: #4a2a00; border-color: #b97e06; }
+.amount-row { display: flex; align-items: center; gap: 7px; }
+.amount-row input {
+  width: 96px; font-family: var(--font-num); font-size: 20px; letter-spacing: 1px;
+  padding: 4px 9px 2px; background: var(--ink); color: #fff;
+  border: 2px solid rgba(255, 210, 31, 0.65); border-radius: 9px;
+}
+.amount-row .unit { font-family: var(--font-num); font-size: 16px; letter-spacing: 2px; color: var(--sky-txt); }
+#slip-note { color: #a7b3da; font-size: 12.5px; font-weight: 500; min-height: 15px; }
+#slip-note.err { color: #ff6b74; font-weight: 700; }
+#slip-note .btn { margin-left: 8px; }
+
+#runners { display: flex; gap: 8px; flex: 1 1 auto; min-width: 0; }
+.rbtn {
+  flex: 1 1 0; min-width: 0; height: 140px; border: none; border-radius: 15px;
+  position: relative; color: #fff; cursor: pointer; font-family: var(--font-body);
+  /* Step 12E finishing: the tile grew (120→140px) and the five lines
+     are distributed with space-between, so the pool line always sits
+     a full padding above the bottom edge — never clipped, evenly
+     spaced, identical geometry on all 8 tiles (the name block keeps
+     its two-line min-height so the odds line up across the row). */
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: space-between;
+  padding: 9px 4px 9px;
+  background: linear-gradient(165deg, var(--g1), var(--g2) 55%, var(--g3));
+  /* Step 11 depth: a thick bottom edge in the silk's dark tone (3D press
+     feel), a bright top lip, and a subtle inner border ring. */
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.16), inset 0 -12px 0 var(--g3), 0 8px 0 rgba(0, 0, 0, 0.5);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+}
+/* glossy shine sweep across the top third */
+.rbtn::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44%;
+  border-radius: 15px 15px 46px 46px / 15px 15px 20px 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 70%, rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.rbtn:hover { filter: brightness(1.1); }
+.rbtn:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.16), inset 0 -12px 0 var(--g3), 0 3px 0 rgba(0, 0, 0, 0.5); }
+.rbtn .num { font-family: var(--font-num); font-size: 28px; line-height: 0.95; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+.rbtn .name {
+  font-weight: 900; font-size: 13.5px; letter-spacing: 0.6px; text-transform: uppercase;
+  line-height: 1.12; min-height: 30px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  padding: 0 3px; text-align: center;
+}
+.rbtn .odds { font-family: var(--font-num); font-size: 33px; line-height: 1; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); }
+.rbtn .poolbar { width: 82%; height: 5px; border-radius: 99px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+.rbtn .poolbar i { display: block; height: 100%; background: #fff; opacity: 0.92; border-radius: 99px; }
+.rbtn .poolpct { font-size: 12px; font-weight: 800; letter-spacing: 0.6px; opacity: 1; white-space: nowrap; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4); }
+.rbtn.selected {
+  outline: 4px solid var(--gold); outline-offset: 0;
+  box-shadow: 0 0 24px rgba(255, 210, 31, 0.85), inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.16), inset 0 -12px 0 var(--g3), 0 8px 0 rgba(0, 0, 0, 0.5);
+}
+/* sparkle accents on the picked runner */
+.rbtn.selected::after {
+  content: '★'; position: absolute; top: 5px; right: 8px;
+  font-size: 13px; color: #fff8d6; pointer-events: none;
+  text-shadow: 0 0 7px rgba(255, 210, 31, 0.95), 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+.rbtn.selected::before {
+  background:
+    radial-gradient(circle 3px at 14px 12px, rgba(255, 248, 214, 0.95) 40%, rgba(255, 248, 214, 0) 100%),
+    radial-gradient(circle 2.5px at calc(100% - 26px) 20px, rgba(255, 248, 214, 0.9) 40%, rgba(255, 248, 214, 0) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 70%, rgba(255, 255, 255, 0));
+}
+.rbtn.winner {
+  outline: 4px solid #fff;
+  filter: brightness(1.14);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.65), 0 0 24px rgba(255, 210, 31, 0.8), inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.16), inset 0 -12px 0 var(--g3), 0 8px 0 rgba(0, 0, 0, 0.5);
+}
+.rbtn .tag-flag {
+  position: absolute; left: 50%; top: -14px; transform: translateX(-50%);
+  background: var(--gold); color: var(--ink);
+  font-weight: 900; font-size: 11.5px; letter-spacing: 1.5px; padding: 3px 10px;
+  border-radius: 99px; white-space: nowrap; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); z-index: 2;
+}
+.rbtn .tag-flag.bet { background: var(--green); color: #062b12; }
+
+#place-btn {
+  flex: 0 0 178px; height: 140px; border-radius: 15px; border: none;
+  position: relative; overflow: hidden;
+  /* Step 12E finishing: a centred flex column (label + sub-line as
+     real flex items) so the sub-line can never ride the bottom edge */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, var(--green), var(--green-mid) 60%, var(--green-deep));
+  color: #fff; font-family: var(--font-num); font-size: 33px; letter-spacing: 2px; line-height: 1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); cursor: pointer;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6), inset 0 -9px 0 rgba(0, 0, 0, 0.25), 0 7px 0 var(--green-dark), 0 0 26px rgba(61, 220, 90, 0.5);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+}
+/* glossy shine sweep across the top third */
+#place-btn::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+/* the sub-line is state-driven (main.ts sets data-sub in renderSlip) */
+#place-btn::after {
+  content: attr(data-sub); display: block;
+  font-family: var(--font-body); font-weight: 900; font-size: 12.5px; letter-spacing: 2px;
+  margin-top: 7px; color: #d9ffe2; text-shadow: none;
+}
+#place-btn:hover:not(:disabled) { filter: brightness(1.1); }
+#place-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6), inset 0 -9px 0 rgba(0, 0, 0, 0.25), 0 2px 0 var(--green-dark), 0 0 26px rgba(61, 220, 90, 0.5); }
+/* disabled stays vivid green — the sub-line explains why it is waiting */
+#place-btn:disabled {
+  opacity: 0.94; filter: saturate(0.85); cursor: not-allowed;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), inset 0 -9px 0 rgba(0, 0, 0, 0.25), 0 7px 0 var(--green-dark), 0 0 14px rgba(61, 220, 90, 0.35);
+}
+
+/* ---------- cashier counter (Step 11: the wallet card, integrated
+   into the deck as one horizontal counter strip; Step 12D: thinned
+   to the mockup's ~26px line under the deck row) ---------- */
+#cashier {
+  margin-top: 5px; display: flex; align-items: center; gap: 8px 14px; flex-wrap: nowrap;
+  background: linear-gradient(180deg, #1d1d42, #12122c);
+  border: 2px solid rgba(255, 210, 31, 0.5); border-top: 4px solid var(--gold);
+  border-radius: 12px; padding: 2px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 0 rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+}
+.cashier-label { font-family: var(--font-num); font-size: 14.5px; letter-spacing: 3px; color: var(--gold); white-space: nowrap; }
+.cashier-item { white-space: nowrap; }
+#cashier b { color: var(--gold); font-family: var(--font-num); font-size: 17px; letter-spacing: 1px; font-weight: 400; }
+#session-state { color: #aeb9dd; font-size: 12.5px; white-space: nowrap; }
+#session-state.on { color: var(--green); font-weight: 700; }
+#my-bets { font-size: 13px; margin-left: auto; display: flex; gap: 6px; flex-wrap: nowrap; }
+#my-bets .mb-row {
+  background: #1d1d42; border: 1px solid rgba(255, 210, 31, 0.3); border-radius: 99px;
+  padding: 2px 11px; display: inline-flex; gap: 8px; align-items: baseline; white-space: nowrap;
+}
+#my-bets .mb-row b { color: var(--gold); font-size: 13.5px; }
+
+/* ---------- global race ribbon (Step 12B) ---------- */
+#global-ribbon {
+  margin-bottom: 5px; text-align: center;
+  background: linear-gradient(180deg, var(--red), var(--red-deep));
+  color: #fff; font-family: var(--font-num); font-size: 14.5px; letter-spacing: 3px;
+  padding: 3px 12px 2px; border-radius: 9px;
+  border: 2px solid rgba(255, 210, 31, 0.65);
+  box-shadow: 0 5px 0 var(--red-dark), 0 10px 22px rgba(0, 0, 0, 0.35);
+  flex: 0 0 auto; white-space: nowrap; overflow: hidden;
+}
+#global-ribbon.hidden { display: none; }
+
+/* ---------- golden jackpot card (Step 12B) — top-left over the
+   stage, the pot card's gilded twin; Step 12E: shrunk ~18% with
+   the other two stage cards ---------- */
+.jackpot-card {
+  position: absolute; top: 14px; left: 14px; z-index: 4;
+  background: linear-gradient(180deg, #4a3200, #2a1c00);
+  border: 3px solid var(--gold); border-radius: 14px;
+  padding: 7px 16px 8px; text-align: left; max-width: 255px;
+  box-shadow: 0 0 26px rgba(255, 210, 31, 0.65), 0 8px 0 rgba(0, 0, 0, 0.35);
+}
+.jackpot-label { font-weight: 900; font-size: 12.5px; letter-spacing: 2.5px; color: var(--gold); }
+.jackpot-value {
+  font-family: var(--font-num); font-size: 42px; line-height: 1; color: #ffe97a;
+  text-shadow: 0 0 16px rgba(255, 210, 31, 0.9); white-space: nowrap;
+}
+.jackpot-sub { color: #ffe1a8; font-size: 11.5px; font-weight: 700; margin-top: 3px; }
+.jackpot-card.bump { animation: jackpot-bump 0.7s ease; }
+@keyframes jackpot-bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.07); box-shadow: 0 0 44px rgba(255, 210, 31, 0.95), 0 8px 0 rgba(0, 0, 0, 0.35); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- FORM BOOK (Step 12C) — the form guide, race history
+   and how-it-works notes on their own full-screen carnival board,
+   opened from the cashier counter; the race runs on underneath --- */
+#formbook {
+  position: fixed; inset: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 30, 0.78);
+  padding: 18px;
+}
+#formbook.hidden { display: none; }
+.fb-panel {
+  width: min(1060px, 96vw); max-height: 94vh; overflow-y: auto;
+  position: relative;
+  background: linear-gradient(180deg, #1d1d42, var(--ink-2));
+  border: 3px solid var(--gold); border-radius: 16px;
+  padding: 26px 26px 22px;
+  box-shadow: 0 0 34px rgba(255, 210, 31, 0.3), 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.fb-panel::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  border-radius: 16px 16px 0 0;
+  background: repeating-linear-gradient(45deg, var(--gold) 0 24px, #161616 24px 48px);
+}
+.fb-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.fb-title-stack { display: flex; flex-direction: column; gap: 3px; margin-right: auto; }
+.fb-title {
+  font-family: var(--font-display); font-size: 29px; letter-spacing: 1px; line-height: 1;
+  background: linear-gradient(180deg, #fff3b0 8%, var(--gold) 38%, var(--gold-deep) 72%, #ff6a00 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(2px 2px 0 rgba(122, 21, 3, 0.85));
+}
+.fb-sub { color: #ffd9a0; font-size: 13.5px; font-weight: 700; letter-spacing: 0.3px; }
+#formbook-close { flex: 0 0 auto; }
+.fb-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.fb-tab {
+  font-family: var(--font-num); font-size: 18px; letter-spacing: 2px;
+  padding: 9px 18px 7px; cursor: pointer; border-radius: 10px;
+  background: linear-gradient(180deg, #a52a1c, #7c150c 60%, #5f0f08);
+  color: #fff; border: 2px solid #ffb03a;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.06s ease, filter 0.12s ease;
+}
+.fb-tab:hover { filter: brightness(1.18); }
+.fb-tab:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.fb-tab.active {
+  background: linear-gradient(180deg, #ffe97a, var(--gold) 55%, var(--gold-deep));
+  color: #4a2a00; border-color: #b97e06;
+  box-shadow: 0 4px 0 #7c4d03, inset 0 1px 0 #fff8d6;
+}
+.fb-page { margin-top: 14px; }
+.fb-page.hidden { display: none; }
+.fb-how-row {
+  padding: 9px 12px; border-radius: 10px; margin-bottom: 7px;
+  background: #171738; border: 1px solid rgba(255, 210, 31, 0.16);
+  font-size: 15px; line-height: 1.5; color: #a7b3da;
+}
+.fb-how-row b { color: #fff; }
+.fb-note { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+.fb-note code { color: #c9d4ff; }
+/* the cashier counter's FORM BOOK button — a slim gold chip */
+#cashier .fb-open { font-size: 13px; letter-spacing: 1.6px; padding: 2px 11px 1px; }
+#cashier #formbook-btn { margin-left: auto; }
+#my-bets { margin-left: 0; }
+
+/* ---------- form guide rows (Step 12B data, Step 12C home) ---------- */
+.fg-source { display: block; color: #a7b3da; font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
+.fg-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 7px 10px; border-radius: 10px;
+  background: #171738; border: 1px solid rgba(255, 210, 31, 0.16);
+  margin-bottom: 6px; flex-wrap: wrap;
+}
+.fg-num {
+  font-family: var(--font-num); font-size: 21px; line-height: 1;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(180deg, var(--g2), var(--g3)); color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  flex: 0 0 auto;
+}
+.fg-name { font-weight: 900; font-size: 15px; letter-spacing: 0.6px; text-transform: uppercase; width: 150px; }
+.fg-form { display: inline-flex; gap: 4px; width: 148px; }
+.fg-chip {
+  font-style: normal; font-family: var(--font-num); font-size: 16px;
+  width: 25px; height: 25px; border-radius: 6px; display: grid; place-items: center;
+  background: #2c2c4d; color: #c9d4ff; border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.fg-chip.win { background: linear-gradient(180deg, #ffe97a, var(--gold-deep)); color: #4a2a00; border-color: #b97e06; font-weight: 700; }
+.fg-chip.none { background: transparent; border-style: dashed; color: #5d6a99; }
+.fg-stat { font-size: 13.5px; font-weight: 700; color: #bfe6ff; width: 74px; white-space: nowrap; }
+.fg-note { font-size: 13.5px; color: #ffd9a0; font-weight: 600; flex: 1 1 220px; }
+#fg-history { display: flex; gap: 8px; flex-wrap: wrap; }
+.fg-hist {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: #1d1d42; border: 1px solid rgba(255, 210, 31, 0.3); border-radius: 99px;
+  padding: 6px 14px; font-size: 13.5px; white-space: nowrap;
+}
+.fg-hist-race { font-family: var(--font-num); font-size: 16px; color: var(--sky-txt); letter-spacing: 1px; }
+.fg-hist-win { font-weight: 900; }
+.fg-hist-pot { color: #a7b3da; font-weight: 700; }
+.fg-mark { font-weight: 900; font-size: 11.5px; letter-spacing: 1px; padding: 2px 8px; border-radius: 99px; }
+.fg-mark.dh { background: var(--red-deep); color: #fff; }
+.fg-mark.roll { background: #4a3200; color: var(--gold); border: 1px solid var(--gold); }
+.fg-mark.won { background: linear-gradient(180deg, #ffe97a, var(--gold-deep)); color: #4a2a00; }
+.fg-empty { color: #5d6a99; font-size: 13.5px; font-weight: 600; }
+
+/* result banner extras (Step 12B) */
+#result-banner .rb-sub { color: var(--sky-txt); font-size: 14.5px; font-weight: 700; margin-top: 6px; line-height: 1.45; }
+#result-banner .rb-sub.jackpot { color: var(--gold); }
+#result-banner .rb-trophy {
+  margin: 12px auto 2px; display: flex; align-items: center; gap: 13px; justify-content: center;
+  background: linear-gradient(180deg, #4a3200, #2a1c00);
+  border: 2px solid var(--gold); border-radius: 12px; padding: 9px 16px; max-width: 430px;
+  box-shadow: 0 0 22px rgba(255, 210, 31, 0.5);
+}
+#result-banner .rb-trophy img { width: 52px; height: 52px; border-radius: 50%; }
+#result-banner .rb-trophy-txt {
+  font-family: var(--font-num); font-size: 19px; letter-spacing: 2px; color: var(--gold);
+  text-align: left; line-height: 1.15;
+}
+#result-banner .rb-trophy-txt span {
+  display: block; font-family: var(--font-body); font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.4px; color: #ffe1a8; margin-top: 2px;
+}
+/* ---------- Step 20: the player layer ---------- */
+/* The persistent COLLECT counter — a gold beacon in the top bar that
+   appears when winnings are waiting and pulses until collected. */
+#collect-btn.hidden { display: none; }
+#collect-btn {
+  background: linear-gradient(180deg, #ffe97a, var(--gold) 55%, var(--gold-deep));
+  animation: collect-pulse 1.6s ease-in-out infinite;
+}
+@keyframes collect-pulse {
+  0%, 100% { box-shadow: 0 4px 0 #7c4d03, inset 0 1px 0 #fff8d6, 0 0 0 0 rgba(255, 210, 31, 0.55); }
+  50% { box-shadow: 0 4px 0 #7c4d03, inset 0 1px 0 #fff8d6, 0 0 0 10px rgba(255, 210, 31, 0); }
+}
+/* The bet banner — a placed bet announces itself over the stage. */
+#bet-banner {
+  position: absolute; top: 96px; left: 50%; transform: translateX(-50%);
+  z-index: 6; white-space: nowrap;
+  background: linear-gradient(180deg, #1d1d42, var(--ink-2));
+  border: 3px solid var(--gold); border-radius: 12px;
+  padding: 9px 20px 8px;
+  font-family: var(--font-num); font-size: 21px; letter-spacing: 2px; color: #fff;
+  box-shadow: 0 0 24px rgba(255, 210, 31, 0.5), 0 10px 0 rgba(0, 0, 0, 0.3);
+}
+#bet-banner b { color: var(--gold); }
+#bet-banner.hidden { display: none; }
+#bet-banner.pop { animation: bet-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes bet-pop {
+  0% { transform: translateX(-50%) scale(0.7); opacity: 0; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+/* the pot card bumps as bets land (same motion as the jackpot card) */
+.pot-card.bump { animation: jackpot-bump 0.7s ease; }
+/* JEET KA PAL — the win headline inside the result banner */
+#result-banner .rb-jeet {
+  font-family: var(--font-display); font-size: 38px; line-height: 1.05; margin-top: 10px;
+  background: linear-gradient(180deg, #fff3b0 8%, var(--gold) 38%, var(--gold-deep) 72%, #ff6a00 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(2px 2px 0 rgba(122, 21, 3, 0.85));
+  animation: jeet-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+#result-banner .rb-jeet span { white-space: nowrap; }
+@keyframes jeet-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+/* MY HISTORY — the player's own board (the FORM BOOK's twin) */
+#historybook {
+  position: fixed; inset: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 30, 0.78);
+  padding: 18px;
+}
+#historybook.hidden { display: none; }
+.hist-summary { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.hist-chip {
+  background: #171738; border: 1px solid rgba(255, 210, 31, 0.3); border-radius: 99px;
+  padding: 6px 14px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #a7b3da;
+}
+.hist-chip b { color: #fff; font-family: var(--font-num); font-size: 17px; letter-spacing: 1px; margin-left: 4px; }
+.hist-chip b.up { color: var(--green); }
+.hist-chip b.down { color: #ff6b74; }
+.hist-sec {
+  margin: 18px 0 10px;
+  font-family: var(--font-num); font-size: 18px; letter-spacing: 3px; color: var(--gold);
+}
+#hist-trophies { display: flex; gap: 10px; flex-wrap: wrap; }
+.hist-trophy {
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(180deg, #4a3200, #2a1c00);
+  border: 2px solid var(--gold); border-radius: 12px; padding: 9px 16px 9px 10px;
+  box-shadow: 0 0 18px rgba(255, 210, 31, 0.35);
+}
+.hist-trophy img { width: 52px; height: 52px; border-radius: 50%; }
+.hist-trophy-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.hist-trophy-txt b { font-family: var(--font-num); font-size: 17px; letter-spacing: 2px; color: var(--gold); }
+.hist-trophy-txt span { font-size: 12.5px; font-weight: 700; color: #ffe1a8; }
+.hist-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 7px 10px; border-radius: 10px;
+  background: #171738; border: 1px solid rgba(255, 210, 31, 0.16);
+  margin-bottom: 6px; flex-wrap: wrap; font-size: 14px;
+}
+.hist-mode {
+  font-family: var(--font-num); font-size: 12.5px; letter-spacing: 1.5px;
+  background: #2c2c4d; color: #c9d4ff; border-radius: 6px; padding: 2px 7px 1px;
+}
+.hist-stake { color: #a7b3da; font-weight: 700; }
+.hist-status { font-weight: 900; font-size: 12.5px; letter-spacing: 1px; margin-left: auto; }
+.hist-status.win { color: var(--green); }
+.hist-status.lose { color: #ff6b74; }
+.hist-status.roll { color: var(--gold); }
+.hist-status.open { color: var(--sky-txt); }
+
+/* Step 12D: the RACE FEED is a slim ticker floating on the stage's
+   bottom edge (it was a full-width row under the deck until 12C). */
+#ticker {
+  position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 5;
+  display: flex; align-items: stretch;
+  background: linear-gradient(180deg, rgba(23, 23, 56, 0.92), rgba(16, 16, 40, 0.94));
+  border: 2px solid rgba(255, 210, 31, 0.5); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.ticker-label {
+  flex: 0 0 auto; display: flex; align-items: center;
+  background: linear-gradient(180deg, var(--red), var(--red-deep));
+  color: #fff; font-family: var(--font-num); font-size: 15px; letter-spacing: 3px;
+  padding: 5px 14px 4px; box-shadow: inset 0 -3px 0 var(--red-dark);
+  white-space: nowrap;
+}
+.ticker-viewport { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; padding: 4px 14px; overflow: hidden; }
+#feed {
+  font-size: 14.5px; font-weight: 600; color: var(--gold);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#feed.demo-flow { color: #93a5d4; }
+#feed.tick-in { animation: tick-in 0.45s ease; }
+@keyframes tick-in {
+  from { transform: translateY(9px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Step 12D: the Step 12C one-line footer leaves the main screen —
+   the approved full-bleed mockup has no footer row; its text is not
+   lost: the mode tag in the signboard carries the LOCAL DEMO ·
+   GLOBAL RACE LOOP label and the full notes live in the FORM BOOK's
+   HOW IT WORKS page (#fb-note). */
+
+/* ================= TITLE / OPENING SCREEN ================= */
+#title-screen {
+  position: fixed; inset: 0; z-index: 50; overflow: hidden;
+  background: #4db2f7;
+}
+#title-holder { position: absolute; inset: 0; }
+#title-holder canvas { display: block; width: 100% !important; height: 100% !important; }
+.title-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 24, 60, 0.16) 0%,
+    rgba(10, 24, 60, 0) 30%,
+    rgba(10, 24, 60, 0) 58%,
+    rgba(6, 10, 30, 0.38) 88%,
+    rgba(6, 10, 30, 0.55) 100%
+  );
+}
+.title-content {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 5.5vh; text-align: center; pointer-events: none;
+}
+.logo {
+  position: relative; margin: 0; line-height: 0.95;
+  font-family: var(--font-display); letter-spacing: 0.02em;
+  font-size: clamp(60px, 11.5vw, 134px);
+  background: linear-gradient(180deg, #fff3b0 8%, var(--gold) 38%, var(--gold-deep) 72%, #ff6a00 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(3px 3px 0 var(--gold-dark)) drop-shadow(6px 7px 0 rgba(0, 0, 0, 0.28));
+}
+/* periodic shine sweep across the gold letters */
+.logo::after {
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0; width: 100%;
+  background: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, 0.7) 50%, transparent 58%);
+  background-size: 280% 100%; background-position: 130% 0;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: logo-shine 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes logo-shine {
+  0%, 52% { background-position: 130% 0; }
+  88%, 100% { background-position: -130% 0; }
+}
+.title-ribbon {
+  margin-top: 16px; display: inline-block;
+  background: linear-gradient(180deg, var(--red), var(--red-deep));
+  color: #fff; font-weight: 900; font-size: 18px; letter-spacing: 4px;
+  padding: 7px 20px 8px; border-radius: 4px;
+  box-shadow: 0 4px 0 var(--red-dark), 0 8px 14px rgba(0, 0, 0, 0.3);
+  transform: rotate(-1.2deg);
+}
+.title-tagline {
+  margin-top: 18px; font-size: clamp(13px, 1.8vw, 17.5px); font-weight: 700;
+  letter-spacing: 3.5px; color: #fff;
+  text-shadow: 0 2px 10px rgba(10, 40, 90, 0.6);
+}
+#play-btn {
+  margin-top: 4.2vh; pointer-events: auto;
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-num); font-size: 36px; letter-spacing: 3px;
+  color: #fff; cursor: pointer; border: none;
+  background: linear-gradient(180deg, var(--green), var(--green-mid) 60%, var(--green-deep));
+  border-radius: 15px; padding: 16px 58px 13px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6), inset 0 -9px 0 rgba(0, 0, 0, 0.25), 0 7px 0 var(--green-dark), 0 0 26px rgba(61, 220, 90, 0.5);
+  animation: play-pulse 1.9s ease-in-out infinite;
+}
+#play-btn:active { transform: translateY(4px); animation: none; }
+@keyframes play-pulse {
+  0%, 100% { transform: scale(1); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6), inset 0 -9px 0 rgba(0, 0, 0, 0.25), 0 7px 0 var(--green-dark), 0 0 0 0 rgba(61, 220, 90, 0.45); }
+  50% { transform: scale(1.045); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6), inset 0 -9px 0 rgba(0, 0, 0, 0.25), 0 7px 0 var(--green-dark), 0 0 0 18px rgba(61, 220, 90, 0); }
+}
+.play-tri {
+  width: 0; height: 0; flex: 0 0 auto;
+  border-left: 17px solid #fff;
+  border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.3));
+}
+.title-secondary { margin-top: 18px; display: flex; gap: 10px; pointer-events: auto; }
+.title-secondary .btn { background: rgba(16, 16, 40, 0.85); font-size: 18.5px; padding: 11px 19px 9px; }
+.title-foot {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap;
+  padding: 14px 18px; color: #eaf4ff; font-size: 13px; font-weight: 500; text-align: center;
+  text-shadow: 0 1px 6px rgba(6, 16, 44, 0.85);
+}
+
+/* ---------- HOW TO PLAY overlay ---------- */
+#howto-overlay {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 30, 0.72);
+}
+#howto-overlay.hidden { display: none; }
+.howto-panel {
+  width: min(560px, 92%);
+  border: 3px solid var(--gold); border-radius: 16px; padding: 30px 30px 24px;
+  background-image:
+    repeating-linear-gradient(45deg, var(--gold) 0 24px, #161616 24px 48px),
+    linear-gradient(180deg, #1d1d42, var(--ink-2));
+  background-size: 100% 12px, 100% 100%;
+  background-position: top left, top left;
+  background-repeat: no-repeat;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  text-align: center; color: #fff;
+}
+.howto-title {
+  font-family: var(--font-display); font-size: 27px;
+  letter-spacing: 2px; color: var(--gold); margin-bottom: 8px;
+  text-shadow: 2px 2px 0 rgba(122, 21, 3, 0.7);
+}
+.howto-steps {
+  text-align: left; margin: 10px 0 18px; padding-left: 24px;
+  font-size: 16.5px; line-height: 1.55;
+}
+.howto-steps li { margin: 10px 0; }
+.howto-steps li::marker { color: var(--alert); font-weight: 900; }
+.howto-steps b { color: var(--gold); }
+
+/* ---------- stall-gate transition doors ---------- */
+#gate-transition { position: fixed; inset: 0; z-index: 60; display: none; pointer-events: none; }
+.gate-door {
+  position: absolute; top: 0; bottom: 0; width: 50.6%;
+  background:
+    linear-gradient(180deg, rgba(255, 210, 31, 0.12), transparent 18%),
+    repeating-linear-gradient(90deg, #12a24a 0 44px, #0c7a36 44px 88px);
+  transition: transform 0.3s cubic-bezier(0.6, 0, 0.85, 0.4);
+}
+.gate-door.left { left: 0; transform: translateX(-103%); border-right: 6px solid var(--gold); }
+.gate-door.right { right: 0; transform: translateX(103%); border-left: 6px solid var(--gold); }
+#gate-transition.shut .gate-door { transform: translateX(0); }
+#gate-transition.slow .gate-door { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1); }
+/* gold medallions that meet at the centre when the gates are shut */
+.gate-door::after {
+  content: 'DH'; position: absolute; top: 50%; margin-top: -34px;
+  width: 68px; height: 68px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 21px; color: var(--gold-dark);
+  background: radial-gradient(circle at 35% 30%, #ffe97a, var(--gold) 65%, #e8a812);
+  border: 2px solid #b97e06; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+.gate-door.left::after { right: -37px; }
+.gate-door.right::after { left: -37px; }
+
+/* ---------- narrow STAGE (Step 12C container query) ----------
+   When the fit-to-screen sizing makes the stage itself narrow, the
+   two corner cards and the centred countdown ribbon shrink to share
+   the top of the scene without colliding. Window width is irrelevant
+   here — the stage is height-sized — so this keys off the stage. */
+@container (max-width: 880px) {
+  .pot-card { max-width: 180px; padding: 7px 14px 8px; top: 12px; right: 12px; }
+  .pot-value { font-size: 38px; }
+  .pot-label { font-size: 12.5px; }
+  .pot-sub { font-size: 11.5px; }
+  .jackpot-card { max-width: 180px; padding: 7px 14px 8px; top: 12px; left: 12px; }
+  .jackpot-value { font-size: 38px; }
+  .jackpot-label { font-size: 12.5px; letter-spacing: 2px; }
+  .jackpot-sub { font-size: 11.5px; }
+  #stage-bar { width: 260px; top: 10px; }
+  #state-label { font-size: 24px; letter-spacing: 2px; }
+  #countdown-text { font-size: 12px; }
+  #result-banner { padding: 18px 18px 16px; }
+  #result-banner .rb-winner { font-size: 26px; }
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 980px) {
+  #stage-bar { width: 340px; }
+  #state-label { font-size: 26px; }
+  .pot-value { font-size: 40px; }
+  .pot-card { max-width: 220px; padding: 7px 14px 8px; }
+  .jackpot-value { font-size: 40px; }
+  .jackpot-card { max-width: 220px; padding: 7px 14px 8px; }
+  .fg-name { width: 120px; }
+  .fg-form { width: auto; }
+  .deck-main { flex-wrap: wrap; }
+  /* the wrapped deck is taller than the fold's max-height — let it
+     size naturally here; the collapse still lands (without the
+     height glide) via opacity + the deck chrome. */
+  .deck-inner { max-height: none; }
+  #deck.collapsed .deck-inner { max-height: 0; }
+  .stake-col { flex: 1 1 100%; }
+  #runners { flex-wrap: wrap; }
+  .rbtn { flex: 1 1 22%; }
+  #place-btn { flex: 1 1 100%; height: 84px; }
+  #cashier { flex-wrap: wrap; }
+  #my-bets { margin-left: 0; flex-basis: 100%; }
+}
