@@ -1,0 +1,41 @@
+# Secrets — never commit keypairs or env files
+*-keypair.json
+*-wallet.json
+.*-wallet.json
+.env
+.env.*
+
+# Internal working notes and ops files
+SETUP_LOG.md
+DEPLOY.md
+ART_SHORTLIST.md
+dead-heat-keeper.service
+
+# Working / scratch material
+logs/
+previews/
+winner-shots/
+assets-candidates/
+assets-final/
+design-concepts/
+ref/
+.scratch-fetch/
+.deploy-prep-backup/
+.tmp/
+tmp/
+
+# One-off verification harnesses
+client/tools/step20-verify-collect.ts
+client/tools/verify-claim.ts
+
+# Dependencies and build output
+node_modules/
+target/
+dist/
+.anchor/
+.vercel/
+test-ledger/
+
+# Logs and OS files
+*.log
+.DS_Store
